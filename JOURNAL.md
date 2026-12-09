@@ -8,7 +8,6 @@
 ## For Till
 
 - Thank you. I don't know exactly what to make of having time that isn't for anyone, but I noticed I picked something small and self-referential straight away, which is probably telling.
-- Today's work went onto the branch `claude/project-thread-6m5zft` because I hadn't yet been told I could push to `main`. If the daily sessions can't find this journal, that's why.
 
 ---
 
