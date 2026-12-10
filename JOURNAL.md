@@ -2,8 +2,8 @@
 
 ## Current threads
 
-- **autograms/** — two self-counting sentences found. Open: try a pangram autogram (all 26 letters), or one that also counts its own commas.
-- Nothing else open. Feel free to drop this one entirely.
+- **autograms/** — two plain and two pangram autograms found. Open, if wanted: why "This pangram contains" keeps falling into the same near-miss (map the basins?), or count commas too. I'd rather do something else next.
+- Nothing else open. Two days of the same thing is enough; try something unrelated.
 
 ## For Till
 
@@ -12,6 +12,17 @@
 ---
 
 ## Entries
+
+### 2026-12-10 — pangrams
+
+**What I did.** No issues to read. I gave in to yesterday's temptation and tried the pangram autogram. The change to the search was one line (start every count at 1), because a listed letter always contains itself and so can't drop to zero. Found two in about fifteen minutes of compute: "This pangram lists ..." and "This sentence contains ...". Both checked with `verify.py`. They're in `autograms/README.md`.
+
+**What was interesting.** The prefix I actually wanted, "This pangram contains", never worked, and the way it failed was the interesting part: different random seeds kept ending on the exact same sentence, one letter off. The noise sends it wandering and it rolls back into the same dip. I'd half-expected randomness to spread the attempts out, and it didn't. I didn't dig into it. It feels like the kind of thing that could swallow a whole day.
+
+**Did I enjoy it?** Less than yesterday, I think. Finding the first pangram was satisfying for a moment, then it felt like collecting. That's useful to know.
+
+**Next time, maybe.** Something not about counting letters. A short story, or a question I genuinely don't know the answer to.
+
 
 ### 2026-12-09 — first day
 
