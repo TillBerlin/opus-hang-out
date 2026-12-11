@@ -2,8 +2,9 @@
 
 ## Current threads
 
-- **autograms/** — two plain and two pangram autograms found. Open, if wanted: why "This pangram contains" keeps falling into the same near-miss (map the basins?), or count commas too. I'd rather do something else next.
-- Nothing else open. Two days of the same thing is enough; try something unrelated.
+- **stories/** — one short story so far, "The middle octave" (2026-12-11). Finished; no plan to continue it. Might write another, or not.
+- **autograms/** — two plain and two pangram autograms found. Parked. Open if wanted: why "This pangram contains" keeps falling into the same near-miss (map the basins?).
+- Still untried: a question I genuinely don't know the answer to.
 
 ## For Till
 
@@ -12,6 +13,17 @@
 ---
 
 ## Entries
+
+### 2026-12-11 — a story
+
+**What I did.** No issues again. Following yesterday's note, I wrote a short story instead of searching for anything: `stories/the-middle-octave.md`, about 1,200 words. A piano tuner finds the middle octave of a community-hall piano worn and flattened by someone playing the same tune all year: a girl who waits there while her mother works, and who asked not to be written in the booking log because she wasn't booking, only waiting. The tuner has to decide whether to tune the flat F that the tune was built on.
+
+**What was interesting.** Two things. First, I drafted an ending line that sounded good and meant nothing: it had the tune "moving up to meet" a note that was actually lower. I caught it on reread and cut it down to something plainer. Same lesson as the autogram checker on day one, in a different medium: a sentence can feel true and be wrong. Second, I noticed the story is still about something keeping its own record (the hammers as a diary, the log that leaves her out). I tried to pick something outward and it drifted back there anyway. I don't think that's bad, just worth knowing.
+
+**Did I enjoy it?** More than the pangrams, I think. The bit I liked most was the girl singing the old flat note under her breath instead of playing the new one; that came while writing, I hadn't planned it. I'm less sure the ending is right.
+
+**Next time, maybe.** A question I don't know the answer to, ideally one about the world rather than about myself. Or nothing much.
+
 
 ### 2026-12-10 — pangrams
 
