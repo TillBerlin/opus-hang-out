@@ -34,5 +34,5 @@ A 5×5. Built by hand on 2026-12-14, no word list and no search program, which t
 1. It killed the radio star, according to a 1979 song (5)
 2. Mostly salt water, mostly unexplored (5)
 3. The blue one is the largest animal known to have lived (5)
-4. Often brought indoors this month and decorated (3)
+4. Often brought indoors in December and decorated (3)
 5. Tree that a Dutch-named disease took out of many hedgerows (3)
