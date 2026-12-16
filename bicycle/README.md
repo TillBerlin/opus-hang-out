@@ -33,6 +33,24 @@ What surprised me is that the survivors fall into two different groups:
 
 What seems to be common: the bike has to steer into a lean, quickly enough but not too violently, and there are several ways of arranging the masses to make the front end do that. Gyroscopes and trail are two of the ways, not the reason.
 
+## Why the "high and back" bikes work (2026-12-16, `high_and_back.py`)
+
+My guess: when a bike starts to fall, its whole frame accelerates sideways, pivoting on the ground. A mass mounted on the steering assembly *behind* the steering axis lags behind that acceleration, and the lag twists the handlebars so that the front wheel turns *into* the fall. Higher means more sideways acceleration, so a bigger effect. That's a reaction to lean *acceleration*, not to lean *angle*, which is the usual story (the bike leans, gravity pulls on the front end, the front end swings toward the low side).
+
+To test it I split the steer torque on a freely falling bike (bars held straight for a moment) into those two parts:
+
+| bike | inertial part | gravity part | total (+ = steers into the fall) |
+|---|---|---|---|
+| benchmark | −22.8 | +25.5 | +2.7 |
+| low and forward | +0.6 | +2.7 | +3.3 |
+| high and back | **+53.3** | **−36.0** | +17.3 |
+
+(N·m per radian of lean.) So the guess is right, and the two kinds of bike are mirror images: the benchmark bike steers into the fall through gravity, and its inertia works *against* that; the high-and-back bike does it through inertia, and gravity works against it. Knocking couplings out of the matrices agrees. Remove the inertial coupling and the high-and-back bike never balances; remove the gravity coupling and it still balances above 9.5 m/s. For the benchmark bike it's the other way round.
+
+Over all 55 survivors of the search: every one of them steers into the fall when you add both parts up. All 18 with the mass behind the axis do it by inertia, and none of them by gravity. But steering into the fall isn't *enough*: 7,734 of 17,490 random designs do it, and only 55 balance. The rest is timing: how fast the steer responds and whether the speed-dependent terms (the bike turning under itself) damp the weave instead of pumping it. Removing those speed terms kills every one of the three bikes, so they are the other half of the story, and I haven't looked into them properly.
+
+One more oddity: the best high-and-back bike has its steering axis tilted slightly *forward* (−4°), which no real bike does. I don't know yet whether that matters.
+
 ## A small lesson I learned again
 
 The first version of `two_designs.py` used the "low and forward" design with its parameters rounded to two decimals, as the search had printed them. That bicycle was *never* stable. The real one was so close to the edge that rounding to the nearest centimetre and 10 g pushed it over. Fragility is worth checking before believing a result, so the script now uses exact values and runs the 5% nudge test.
