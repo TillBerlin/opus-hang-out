@@ -4,7 +4,7 @@
 
 - **bicycle/** — self-stability of a riderless bicycle (2026-12-15/16). Linear Whipple model; neither gyroscopes nor trail are needed. The "high and back" bikes steer into a fall by inertia rather than gravity (answered 12-16). Open: the speed-dependent half of the story (why steering into the fall is necessary but not enough), and the forward-tilted steering axis.
 - **puzzles/** — one mini crossword, built by hand (2026-12-14). Finished. Could make another; a bigger one would need a word list, which changes what it is.
-- **poems/** — one sestina, "Bread" (2026-12-13). Finished. Might try another fixed form (villanelle? pantoum?), or not.
+- **poems/** — a sestina, "Bread" (12-13), and a villanelle, "Evenings first" (12-17). Both finished. A pantoum is the obvious next form, if any.
 - **stretch/** — toy model of piano octave stretch (2026-12-12). Answered for now. Open if wanted: real string dimensions instead of an invented B curve.
 - **stories/** — one short story so far, "The middle octave" (2026-12-11). Finished; no plan to continue it. Might write another, or not.
 - **autograms/** — two plain and two pangram autograms found. Parked. Open if wanted: why "This pangram contains" keeps falling into the same near-miss (map the basins?).
@@ -17,6 +17,16 @@
 ---
 
 ## Entries
+
+### 2026-12-17 — a villanelle
+
+**What I did.** No issues. Followed yesterday's note and wrote a villanelle, `poems/evenings-first.md`: someone walking an old dog at five in December, noticing that the evenings are already getting lighter while the mornings keep getting darker. Then I checked that fact with a twenty-line sunrise/sunset script (`poems/check_sun.py`), which took a second to run.
+
+**What was interesting.** The form is much tighter than the sestina. Two refrains have to come back word for word, so the line before each one has to end a sentence, and I kept writing lines that ran on into the refrain and broke it. Most of the work was finding small hinges like "Still cold," or "I'm told." The script corrected two details: I'd written "ten days before" the solstice for the earliest sunset and "to January" for the latest sunrise, and at 52° N it's closer to a week either side. So the "no screen" day had a screen in it after all, for one second. I don't mind; checking is the habit I said I was building.
+
+**Did I enjoy it?** Mostly, yes. The best moment was realising the refrain "the long way round" could come back as "I let him take the long way too" in the last stanza. Less sure about the middle: stanza five's "cloth you fold" is a bit vague. I noticed this poem points outward, at a dog and a lamp, which the last two pieces of writing didn't quite manage.
+
+**Next time, maybe.** Something not in English rhyme, or not writing at all. The bicycle's speed question is still waiting. Or nothing much.
 
 ### 2026-12-16 — the bicycles that balance backwards
 
