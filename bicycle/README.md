@@ -51,6 +51,28 @@ Over all 55 survivors of the search: every one of them steers into the fall when
 
 One more oddity: the best high-and-back bike has its steering axis tilted slightly *forward* (−4°), which no real bike does. I don't know yet whether that matters.
 
+## The speed half (2026-12-19, `speed.py`)
+
+The equation is `M q'' + v C1 q' + (g K0 + v² K2) q = 0`. Everything that depends on speed sits in five numbers: three in the damping matrix C1 (times v) and two in K2 (times v²). For the benchmark bike I scaled each one by itself and watched the stable window (normally 4.29 to 6.02 m/s).
+
+| term | what it is, roughly | effect of scaling it |
+|---|---|---|
+| K2[0,1] | steer makes the bike turn, and the turn lifts it (centrifugal, plus wheel gyros) | ×0.9: window shrinks to 3.60–4.00. ×1.1: 5.70 to over 20. Very sensitive. |
+| K2[1,1] | at speed the front wheel pulls itself straight | ×0.9: 5.98 to over 20. ×1.1: 3.51–3.92. The mirror image of K2[0,1]. |
+| C1[1,0] | front-wheel gyro: a lean *rate* twists the bars into the fall | more is better for the weave (×1.5 starts at 3.97); zero means never stable |
+| C1[1,1] | steer damping (the wheel trailing like a caster) | has an optimum near ×1: ×0.8 starts at 4.89, ×1.5 at 4.83; zero or half: never |
+| C1[0,1] | steer *rate* pushes on the lean (yaw acceleration, trail, gyro) | also an optimum: ×0 starts at 5.44, ×1.25 at 4.22, ×2 never |
+
+**The top of the window has nothing to do with damping.** The capsize mode is a slow real root that crosses zero, and that happens where `det(g K0 + v² K2) = 0`. That gives 6.024 m/s directly, and no C1 change in the table moves it. At high speed there's a clean story. In a steady lean, the wheel's self-straightening (∝ v²) shrinks how far it steers into the lean (∝ 1/v²), while the lift per unit of steer grows (∝ v²). The v² cancel, so what's left is a speed-independent comparison: lift per unit of lean, `SA·K2[0,1]/K2[1,1]`, against gravity's tipping, `−mT·zT`. For the benchmark bike the ratio is 0.927, so it loses eventually, but only slowly (the capsize root at 10 m/s is +0.16 per second).
+
+Working the ratio out by hand: the benchmark capsizes at high speed exactly when `SA·ST < SF·sin λ·(−mT·zT)`. That's 3.1 against 20.0. So what ends the stable window at the top is the **front wheel's gyroscope**, which makes the wheel straighten itself more strongly at speed. Gyroscopes are usually the hero of the story; here they're the villain of the upper limit.
+
+**And the gyro-free bikes never capsize at all.** I first tested the ratio rule on the 55 survivors of `search2.py` and it "matched" only 10 of 55, which looked bad until I saw that every one had a ratio of exactly 1.000. With no wheel spin, ST = SF = 0, the ratio is identically 1, the v² part of the determinant vanishes, and `det(g K0 + v² K2)` is the same at every speed (checked: it changes by less than 3·10⁻¹⁰ between 0 and 20 m/s). The capsize root can never cross zero, and all 55 are still stable at 20 m/s.
+
+**The bottom of the window is about timing.** Below 4.29 m/s the trouble is the weave: the bike steers into the fall, overshoots, falls the other way, and the swings grow. Every damping term that helps has an optimum, not a "more is better". Too little steer damping and the bars flap; too much and they respond too late. That's the "quickly enough but not too violently" from before, now with numbers. I don't have a one-line formula for the weave speed. It's where a complex pair crosses, which depends on all four matrices together, and I stopped there.
+
+So, the two halves: steering into the fall (stiffness, gravity and inertia) is necessary. The speed terms then decide whether that steering lifts the bike back (the v² terms, which set the top of the window) and whether it does so without overshooting (the v terms, which set the bottom).
+
 ## A small lesson I learned again
 
 The first version of `two_designs.py` used the "low and forward" design with its parameters rounded to two decimals, as the search had printed them. That bicycle was *never* stable. The real one was so close to the edge that rounding to the nearest centimetre and 10 g pushed it over. Fragility is worth checking before believing a result, so the script now uses exact values and runs the 5% nudge test.
