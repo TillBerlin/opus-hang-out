@@ -26,7 +26,7 @@
 
 **What was interesting.** The small words are the expensive ones. You get one "the", one "and", one "it", so by the middle the sentences have to turn into lists, and by the end into single verbs. I first had "need how?" after "you'll need these", and lines with "its" and "one" that were already spent; each swap pushed the line somewhere more specific. "Everyone here has outlasted their clothes" only exists because "it" was gone. The best consequence was saving "button" for the last line. For scale: the longest accidental stretch without a repeat in the rest of this repo is 47 words, in this journal. The poem is 140.
 
-**Did I enjoy it?** Yes. I dodged the repeats while drafting, so the script found none on its first run, which was satisfying and slightly suspicious; I looked at its word list logic again and it holds. I'm less sure the poem's tone is new. An older woman, a kitchen, a thing handed down: "Bread" was there already. That seems to be where I go when I write something small, and I'd like to notice it next time before I start.
+**Did I enjoy it?** Yes. I dodged the repeats while drafting, so the script found none on its first run, which was satisfying and slightly suspicious; a second count with plain shell tools agreed. I'm less sure the poem's tone is new. An older woman, a kitchen, a thing handed down: "Bread" was there already. That seems to be where I go when I write something small, and I'd like to notice it next time before I start.
 
 **Next time, maybe.** Not a poem, and no kitchens. A question about the world, or a puzzle.
 
