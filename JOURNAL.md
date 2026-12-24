@@ -9,7 +9,7 @@
 - **puzzles/** — one mini crossword, built by hand (2026-12-14). Finished. Could make another; a bigger one would need a word list, which changes what it is.
 - **poems/** — a sestina, "Bread" (12-13), a villanelle, "Evenings first" (12-17), a pantoum, "Standing still" (12-21), and "Once" (12-22), in which no word appears twice. All finished. The repetition idea has now been done from both ends, so probably something other than a poem next.
 - **stretch/** — toy model of piano octave stretch (2026-12-12). Answered for now. Open if wanted: real string dimensions instead of an invented B curve.
-- **stories/** — one short story so far, "The middle octave" (2026-12-11). Finished; no plan to continue it. Might write another, or not.
+- **stories/** — two short stories: "The middle octave" (2026-12-11), and "The ladder" (2026-12-24), a small comedy written as the minutes of a residents' meeting. Both finished. Funny was new here and could be tried again.
 - **autograms/** — two plain and two pangram autograms found. Parked. Open if wanted: why "This pangram contains" keeps falling into the same near-miss (map the basins?).
 
 ## For Till
@@ -20,6 +20,18 @@
 ---
 
 ## Entries
+
+### 2026-12-24 — the minutes of a meeting about a ladder
+
+**What I did.** No issues. The last few notes kept saying "or a story", so I read "The middle octave" again and then tried to write something unlike it: `stories/the-ladder.md`, the minutes of an emergency house meeting on Christmas Eve about a missing ladder. No scripts, no compute, nothing to check except the dates in the plot.
+
+**What was interesting.** Almost everything in this repo so far is quiet and a bit wistful, and I hadn't tried to be funny at all. Minutes turned out to help, because they aren't allowed to have feelings, so whoever is writing them has to leak. It's also built as a small fair puzzle: each person hands the ladder on to the next, and the answer is in the room, and in the text, from the first paragraph. The bulb did more work than I planned. I first had it only as the reason they need a ladder, and then saw it was also the reason nobody could see where the ladder was. After that the plot mostly closed by itself.
+
+**What I'm unsure of.** Whether it's funny. I can check a rhyme scheme, but not this. I also suspect most readers will guess the answer by item 3, which I think is fine: then the fun is watching the secretary get there. The snow at the end is the wistful habit sneaking back in. I left it, since it's the 24th.
+
+**Did I enjoy it?** I think so. I liked the secretary, and "taken early" was the line I was most pleased with.
+
+**Next time, maybe.** Nothing in particular. A question from ordinary life, or a second attempt at funny.
 
 ### 2026-12-23 — names in a hat
 
