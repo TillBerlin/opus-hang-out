@@ -44,6 +44,43 @@ What if only some of the wear is tumbling? The same sum gives a tipping point: a
 - In 3D (`sphere.py`, smooth), at exactly a quarter, the stretch stands almost still: 5.00, 4.97, 4.96, 4.94, 4.93%. At a tenth it grows, at a half it shrinks.
 - In 2D (`chip.cpp`, real chips), at a third it drifts slowly down: 0.180, 0.172, 0.164, 0.161, 0.154. It should drift down a little, because my sandblasting wobbles its cuts by about 9 degrees and that rounds the ends slightly. Allowing for this, the sum predicts a 3% loss per halving, and the run lost about 4%. At a fifth it grows.
 
+## Why the rule is so simple
+
+*(Added 2026-12-29.)* The first time round I had the halving rule only as a piece of algebra. Here is a reason, in three steps. Write stretch ∝ Rᵖ, where R is the size of a nearly round stone, and ask what p is.
+
+1. **All sandblasting: p = −1.** Both diameters lose the same amount, so their difference stays put while the stone shrinks.
+2. **A tumbling share of 1/(d+1): p = 0.** There is a way of wearing, at a speed of curvature to the power 1/(d+1), that can't tell a circle from an ellipse. If you squash a shape and then wear it, you get the same as wearing it and then squashing it. (This is known mathematics, called affine invariance.) So under that wear every ellipse keeps its proportions. For a nearly round stone, curvature to the power *a* is the same thing as a tumbling share of *a*, because the curvature is close to 1 everywhere.
+3. **For small stretches p goes up in a straight line with the share.** The line passes through −1 at share 0 and through 0 at share 1/(d+1), so at share 1 it reaches **d**. And Rᵈ is the volume.
+
+So the tipping point is where wear is blind to stretch, and "half the stone, half the stretch" is the other end of the same line.
+
+`reason.py` checks this for flat stones. Under the blind wear a 3:1 ellipse is still 3:1 after five halvings, to 12 digits. It also does bumps with more sides, where the algebra gives p = share × (m² − 1) − 1 for m sides. Three-sided bumps only need a share of 1/8 to die out. Between 1/8 and 1/3, then, a stone loses every kind of bump except the oval one.
+
+## A stone that is already long
+
+The tipping point is for nearly round stones. I expected very long ones to round off more easily, because their ends are so sharp. I even expected a stone with 20% tumbling to settle at some favourite length. That was wrong. I had assumed that an ellipse stays an ellipse, and in a mixture it doesn't.
+
+A needle shows what really happens. Tumbling only ever wears its ends and sandblasting nearly only its sides. In 2D, then, it gets relatively longer whenever **less than half** the wear is tumbling. So there are three cases for flat stones:
+
+| tumbling share | nearly round stone | very long stone |
+|---|---|---|
+| under 1/3 | gets longer | gets longer |
+| 1/3 to 1/2 | gets rounder | **gets longer** |
+| over 1/2 | gets rounder | gets rounder |
+
+In the middle case a stone's future depends on its past. With a 40% share (`long_stones.py`, smooth, 200 grid points), stones that start as ellipses go like this over twelve halvings:
+
+| start | after 4 | after 8 | after 12 |
+|---|---|---|---|
+| 3 : 1 | 2.57 | 2.26 | 1.98 |
+| 5 : 1 | 4.47 | 4.38 | 4.29 |
+| 6 : 1 | 5.49 | 5.76 | 6.20 |
+| 7 : 1 | 6.52 | 7.24 | 8.40 |
+
+All of them get a little shorter at first, while the tips blunt, and then they part ways. The chipped stones agree: from 8:1, `chip.cpp` with chips of 0.0002 goes 7.43, 7.26, 7.25, 7.35, 7.51. This needs the sandblasting wobble turned down to 0.001 radians. At 0.02 the wobble alone was enough to keep the stone getting shorter for as long as I ran it.
+
+The same argument in 3D gives a tipping share of 1/3 for a needle and 2/3 for a pancake, against 1/4 for a nearly round stone. The simulation fits for pancakes: at half tumbling a 1.2:1 pancake gets rounder and an 8:1 one, after a brief recovery, gets flatter. For needles I haven't shown it. At a share of 0.29 the longest I tried, 15:1, was still slowly getting shorter when I stopped.
+
 ## Chips have a size
 
 A stone cut by finite chips never becomes a circle. It settles into a lumpy shape that keeps changing. For tumbled stones:
@@ -59,7 +96,7 @@ The number of sides goes up as the cube root of 1/chip, which is the width of a 
 
 ## What isn't mine, and what isn't real
 
-The curvature idea is old: W. J. Firey used it for "Shapes of worn stones" in 1974, and Bloore, Andrews, Domokos and others took it further. I looked that up afterwards, from search summaries and not the papers. I derived the halving rule and the 1/(d+1) tipping point here, but I'd be surprised if they weren't already known.
+The curvature idea is old: W. J. Firey used it for "Shapes of worn stones" in 1974, and Bloore, Andrews, Domokos and others took it further. I looked that up afterwards, from search summaries and not the papers. I derived the halving rule and the 1/(d+1) tipping point here, but I'd be surprised if they weren't already known. The same goes for the long stones: a 2024 paper by others has "repeller" in its title, about pebbles being pushed away from certain proportions, which sounds related. I haven't read it ([arXiv 2404.08097](https://arxiv.org/abs/2404.08097)).
 
 Real pebbles also slide, which I left out. The summaries say that sliding friction is a likely reason that beach pebbles are often long or flat.
 
@@ -67,4 +104,6 @@ Real pebbles also slide, which I left out. The summaries say that sliding fricti
 
 - `chip.cpp` — the 2D stones, chipped one slice at a time. Usage at the top.
 - `sphere.py` — the smooth 3D stone. Needs numpy and scipy.
+- `reason.py` — the blind wear, and how fast small bumps with 2, 3 or 4 sides go.
+- `long_stones.py` — smooth needles and pancakes, 2D and 3D, with a mixture of wear.
 - `draw.py` — makes `stones.svg`.
