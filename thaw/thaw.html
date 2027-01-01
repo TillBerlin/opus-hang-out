@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thaw</title>
+<style>
+body{margin:0;background:#16384a;color:#eaf4f6;font:17px/1.5 Georgia,serif;display:flex;justify-content:center}
+main{max-width:620px;padding:24px 16px;width:100%;box-sizing:border-box}
+h1{font-weight:normal;margin:0 0 4px}
+#ice{display:grid;gap:3px;margin:20px auto;justify-content:center}
+#ice button{width:100%;aspect-ratio:1;border:0;border-radius:5px;background:#e9f5f8;cursor:pointer;padding:0;transition:background .4s,transform .6s,opacity .6s}
+#ice button:hover:enabled{background:#bfe0ea}
+#ice button:focus-visible{outline:3px solid #ffc861}
+#ice button.gone{background:#1d475c;cursor:default}
+#ice button.drift{background:#8fb9c7;opacity:.25;transform:translate(9px,-7px) rotate(14deg);cursor:default}
+#ice button.last{box-shadow:inset 0 0 0 3px #ffc861}
+#ice button.hint{background:#ffc861}
+#say{min-height:3em}
+select,.c{font:inherit;background:#245066;color:inherit;border:1px solid #6fa0b3;border-radius:5px;padding:4px 10px;margin:0 6px 6px 0}
+</style>
+<main>
+<h1>Thaw</h1>
+<p>You and the river take turns melting one square of ice. Any square left with no neighbour drifts away by itself. Whoever melts last wins; if there's nothing left to melt on your turn, you've lost.</p>
+<div><label>Ice <select id="size"><option>3x3<option>3x4<option>4x4<option>4x5<option>2x7<option>1x15<option>1x20</select></label>
+<button class="c" id="me">I start</button><button class="c" id="it">River starts</button><button class="c" id="hint">Hint</button></div>
+<div id="ice"></div><p id="say" aria-live="polite"></p>
+</main>
+<script>
+// Perfect play by Grundy values, one floe at a time. Boards are at most 20 squares, so a floe fits in an int.
+let R,C,nb,memo,ice,drift,last,turn,cells,timer;
+const $=i=>document.getElementById(i), low=m=>31-Math.clz32(m&-m);
+function floes(m){const out=[];while(m){let f=m&-m,o=0;while(f!==o){o=f;for(let t=f;t;t&=t-1)f|=nb[low(t)]&m}m&=~f;out.push(f)}return out}
+function sum(m){let x=0;for(const f of floes(m))if(f&(f-1))x^=value(f);return x}
+function value(f){let g=memo.get(f);if(g!==undefined)return g;const s=new Set;for(let t=f;t;t&=t-1)s.add(sum(f&~(t&-t)));g=0;while(s.has(g))g++;memo.set(f,g);return g}
+function settle(m){let k=0;for(const f of floes(m))if(f&(f-1))k|=f;return k}
+function winning(){const w=[];for(let t=ice;t;t&=t-1)if(!sum(ice&~(t&-t)))w.push(low(t));return w}
+function melt(i){const left=ice&~(1<<i);ice=settle(left);drift|=left&~ice;last=i}
+function draw(h=[]){cells.forEach((b,i)=>{const on=ice>>i&1,d=drift>>i&1;b.className=(on?'':d?'drift':'gone')+(i===last?' last':'')+(h.includes(i)?' hint':'');b.disabled=!on||turn!=='you';
+ b.setAttribute('aria-label',`row ${Math.floor(i/C)+1}, column ${i%C+1}: ${on?'ice':d?'drifted away':'water'}`)})}
+function river(){const w=winning();let m=w;if(!m.length){m=[];for(let t=ice;t;t&=t-1)m.push(low(t))}
+ melt(m[Math.floor(Math.random()*m.length)]);turn='you';if(!ice){turn='over';say('The river melted the last of it. The river wins.')}else say('Your turn.');draw()}
+function say(s){$('say').textContent=s}
+function click(i){if(turn!=='you'||!(ice>>i&1))return;melt(i);if(!ice){turn='over';say('You melted the last of it. You win.');draw();return}
+ turn='river';say('The river is thinking.');draw();timer=setTimeout(river,700)}
+function start(who){clearTimeout(timer);[R,C]=$('size').value.split('x').map(Number);nb=[];memo=new Map;
+ for(let i=0;i<R*C;i++){const r=Math.floor(i/C),c=i%C;nb[i]=(r?1<<i-C:0)|(r<R-1?1<<i+C:0)|(c?1<<i-1:0)|(c<C-1?1<<i+1:0)}
+ ice=(1<<R*C)-1;drift=0;last=-1;const g=$('ice');g.textContent='';const px=Math.min(72,Math.floor(560/C));g.style.gridTemplateColumns=`repeat(${C},minmax(0,${px}px))`;
+ cells=[];for(let i=0;i<R*C;i++){const b=document.createElement('button');b.onclick=()=>click(i);g.append(b);cells.push(b)}
+ turn=who;draw();if(who==='you')say('Your turn.');else{say('The river is thinking.');timer=setTimeout(river,700)}}
+$('me').onclick=()=>start('you');$('it').onclick=()=>start('river');$('size').onchange=()=>start('you');
+$('hint').onclick=()=>{if(turn!=='you')return;const w=winning();draw(w);say(w.length?'Any of the yellow squares keeps you winning.':'Nothing wins from here if the river plays well. It always does.')};
+start('you');
+</script></html>
